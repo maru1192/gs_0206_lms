@@ -1,0 +1,429 @@
+/* =========================
+   Global Sidebar (Rail + Panel)
+   Scoped Push: [data-global-push]
+   ========================= */
+
+/* ---- variables (実寸に統一) ---- */
+:root {
+    --sidebar-rail-w: 60px;
+    --sidebar-panel-w: 230px;
+    --sidebar-gap: 0px;
+    --sidebar-push-w: calc(var(--sidebar-rail-w) + var(--sidebar-gap) + var(--sidebar-panel-w));
+}
+
+/* まず安全策：padding込みで崩れない */
+.sidebar,
+.rail,
+.panel {
+    box-sizing: border-box;
+}
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 50;
+    display: flex;
+    gap: var(--sidebar-gap);
+    /* 開いてない時に panel 部分をクリック貫通 */
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans JP", sans-serif;
+}
+
+/* =========================
+   Rail（細いバー）
+   ========================= */
+.rail {
+    width: var(--sidebar-rail-w);
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(16, 24, 40, .10);
+
+    padding: 14px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.rail__brand {
+    width: 40px;
+    height: 40px;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+}
+
+.brand__mark {
+    display: block;
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    background: #0b0b10;
+    position: relative;
+}
+
+.brand__mark::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    top: 14px;
+    width: 16px;
+    height: 12px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #7C3AED, #22D3EE);
+    clip-path: polygon(0 0, 65% 0, 65% 25%, 100% 50%, 65% 75%, 65% 100%, 0 100%);
+}
+
+.rail__btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 16px;
+    border: 0;
+    background: #f4f5f7;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rail__nav {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    flex: 1;
+}
+
+.rail__item {
+    width: 40px;
+    height: 40px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #111;
+    text-decoration: none;
+}
+
+.rail__item:hover {
+    background: #f4f5f7;
+}
+
+.rail__item.is-active {
+    background: #EEE9FF;
+    color: #5B21B6;
+}
+
+.rail__spacer {
+    flex: 1;
+}
+
+.rail__avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 16px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rail__avatar img {
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Font Awesome サイズ */
+.rail i {
+    font-size: 18px;
+    line-height: 1;
+}
+
+/* =========================
+   Panel（右に出るメニュー）
+   ========================= */
+.panel {
+    position: fixed;
+    left: calc(var(--sidebar-rail-w) + var(--sidebar-gap));
+    top: 0;
+    bottom: 0;
+    width: var(--sidebar-panel-w);
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(16, 24, 40, .10);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    z-index: 2000;
+
+    /* 初期は非表示 */
+    transform: translateX(-10px);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform .18s ease, opacity .18s ease;
+}
+
+.sidebar.is-open .panel {
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.panel__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.panel__brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.panel__logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 12px;
+    background: #0b0b10;
+    position: relative;
+}
+
+.panel__logo::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 11px;
+    width: 14px;
+    height: 10px;
+    border-radius: 5px;
+    background: linear-gradient(135deg, #7C3AED, #22D3EE);
+    clip-path: polygon(0 0, 65% 0, 65% 25%, 100% 50%, 65% 75%, 65% 100%, 0 100%);
+}
+
+.panel__title {
+    font-weight: 800;
+    font-size: 18px;
+}
+
+.panel__close {
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    border: 0;
+    background: #f4f5f7;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.panel__search {
+    position: relative;
+    margin-bottom: 10px;
+}
+
+.panel__search i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9AA0A6;
+}
+
+.panel__search input {
+    width: 100%;
+    height: 40px;
+    border-radius: 12px;
+    border: 1px solid #ECEFF3;
+    background: #F7F8FA;
+    padding: 0 12px 0 36px;
+    outline: none;
+    font-size: 14px;
+}
+
+.panel__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 6px;
+    overflow: auto;
+}
+
+.panel__item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 10px;
+    border-radius: 14px;
+    text-decoration: none;
+    color: #111;
+    cursor: pointer;
+}
+
+.panel__item i {
+    width: 20px;
+    text-align: center;
+}
+
+.panel__item span {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.panel__item:hover {
+    background: #F4F5F7;
+}
+
+.panel__item.is-active {
+    background: #EEE9FF;
+    color: #5B21B6;
+}
+
+.panel__sep {
+    height: 1px;
+    background: #ECEFF3;
+    margin: 8px 6px;
+}
+
+.panel__acc summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+.panel__acc summary::-webkit-details-marker {
+    display: none;
+}
+
+.panel__chev {
+    margin-left: auto;
+    font-size: 12px;
+    color: #9AA0A6;
+}
+
+.panel__sub {
+    padding: 6px 0 2px 44px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.panel__subitem {
+    padding: 8px 10px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #111;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.panel__subitem:hover {
+    background: #F4F5F7;
+}
+
+/* footer */
+.panel__footer {
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.panel__user {
+    background: #F6F7F9;
+    border-radius: 16px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.panel__userimg {
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    object-fit: cover;
+}
+
+.panel__userinfo {
+    min-width: 0;
+}
+
+.panel__username {
+    font-weight: 800;
+    font-size: 14px;
+}
+
+.panel__userrole {
+    font-size: 12px;
+    color: #6B7280;
+}
+
+.panel__logout {
+    margin-left: auto;
+    width: 38px;
+    height: 38px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #111;
+}
+
+.panel__logout:hover {
+    background: #EDEFF3;
+}
+
+/* =========================
+   Backdrop（外クリックで閉じる）
+   ========================= */
+.backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .28);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .18s ease;
+    z-index: 1000;
+}
+
+.sidebar.is-open .backdrop {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* =========================
+   ✅ 押し出し式（スコープ化）
+   押し出したいページのラッパーに data-global-push を付ける
+   ========================= */
+
+/* railぶんだけ常にオフセット（対象ページだけ） */
+[data-global-push] {
+    margin-left: var(--sidebar-rail-w);
+    transition: margin-left .18s ease;
+}
+
+/* サイドバーが開いてる時だけ panelぶん押し出す（対象ページだけ） */
+body.is-sidebar-open [data-global-push] {
+    margin-left: var(--sidebar-push-w);
+}
+
+/* 画面が狭い時は押し出しを無効（オーバーレイ表示のまま） */
+@media (max-width: 900px) {
+    body.is-sidebar-open [data-global-push] {
+        margin-left: var(--sidebar-rail-w);
+    }
+}

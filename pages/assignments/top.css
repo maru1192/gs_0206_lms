@@ -1,0 +1,922 @@
+/* ============================================
+   課題TOPページ スタイル
+   ============================================ */
+
+:root {
+    --bg: #f6f7fb;
+    --panel: #ffffff;
+    --text: #14171a;
+    --muted: #657786;
+    --line: #e1e8ed;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --radius: 12px;
+    --radius-sm: 8px;
+
+    /* ステータスカラー */
+    --color-passed: #28a745;
+    --color-submitted: #1da1f2;
+    --color-reviewing: #1da1f2;
+    --color-rework: #dc3545;
+    --color-not-submitted: #6c757d;
+    --color-locked: #adb5bd;
+    --color-urgent: #ffc107;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* ============================================
+   レイアウト
+   ============================================ */
+.top-container {
+    min-height: 100vh;
+    padding: 24px;
+    padding-left: 100px;
+}
+
+.top-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ============================================
+   ページヘッダー
+   ============================================ */
+.page-header {
+    margin-bottom: 24px;
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+.breadcrumb a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.breadcrumb a:hover {
+    color: var(--text);
+}
+
+.breadcrumb i.fa-chevron-right {
+    font-size: 10px;
+}
+
+.page-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0;
+    color: var(--text);
+}
+
+/* ============================================
+   セクション共通
+   ============================================ */
+section {
+    margin-bottom: 40px;
+}
+
+.section-header {
+    margin-bottom: 16px;
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+}
+
+.section-title i {
+    color: var(--muted);
+}
+
+/* ============================================
+   A & B. アラートカード（今週締切・再提出）
+   ============================================ */
+.alert-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--panel);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid transparent;
+}
+
+.alert-urgent {
+    background: #fffbeb;
+}
+
+.alert-rework {
+    background: #fef2f2;
+}
+
+.alert-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.alert-urgent .alert-icon {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.alert-rework .alert-icon {
+    background: #fee2e2;
+    color: var(--color-rework);
+}
+
+.alert-icon i {
+    font-size: 20px;
+}
+
+.alert-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.alert-title {
+    font-size: 13px;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.alert-meta {
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.deadline-badge {
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.deadline-badge.urgent {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.rework-message {
+    color: var(--color-rework);
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.rework-message_a{
+    color: #d97706;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+/* 期限切れアラート */
+.alert-overdue {
+    background: #fef2f2;
+}
+
+.alert-icon-overdue {
+    background: rgba(220, 53, 69, 0.1) !important;
+    color: var(--color-rework) !important;
+}
+
+.overdue-message {
+    color: var(--color-rework);
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.deadline-badge.overdue {
+    background: #fee2e2;
+    color: var(--color-rework);
+}
+
+.btn-overdue {
+    background: #6b7280;
+    color: #fff;
+}
+
+.btn-overdue:hover {
+    background: #4b5563;
+}
+
+/* ============================================
+   D. 課題進捗サマリー
+   ============================================ */
+.summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 2.5fr;
+    gap: 24px;
+}
+
+.summary-card {
+    background: var(--panel);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+}
+
+.card-header {
+    margin-bottom: 20px;
+}
+
+.card-label {
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--text);
+}
+
+.card-sub {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+/* 進捗率カード */
+.progress-display {
+    text-align: center;
+}
+
+.progress-rate {
+    font-size: 56px;
+    font-weight: 700;
+    color: var(--color-passed);
+    line-height: 1;
+    margin-bottom: 16px;
+}
+
+.progress-bar-container {
+    height: 12px;
+    background: #e9ecef;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-passed), #20c997);
+    border-radius: 6px;
+    transition: width 0.5s ease;
+}
+
+.progress-text {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* ステータス別カード */
+.stats-display {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+}
+
+.stats-list {
+    flex: 1;
+    min-width: 0;
+}
+
+.stats-list-left,
+.stats-list-center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.chart-container {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.stat-item:last-child {
+    border-bottom: none;
+}
+
+.stat-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.stat-dot.passed { background: var(--color-passed); }
+.stat-dot.not-submitted { background: var(--color-not-submitted); }
+.stat-dot.waiting { background: var(--color-submitted); }
+.stat-dot.rework { background: var(--color-rework); }
+.stat-dot.locked { background: var(--color-locked); }
+
+.stat-label {
+    flex: 1;
+    font-size: 14px;
+    color: var(--text);
+}
+
+.stat-value {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text);
+}
+
+/* 円グラフ */
+.pie-chart-wrapper {
+    position: relative;
+}
+
+.pie-chart {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.pie-center {
+    width: 90px;
+    height: 90px;
+    background: var(--panel);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    pointer-events: none;
+}
+
+.remaining-days {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1;
+}
+
+.remaining-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+/* 円グラフツールチップ */
+.pie-tooltip {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.85);
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s;
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.pie-tooltip.show {
+    opacity: 1;
+}
+
+.pie-tooltip-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+.pie-tooltip-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.pie-tooltip-value {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 12px;
+}
+
+/* ============================================
+   D. 現在取り組み中の課題カード
+   ============================================ */
+.assignment-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.assignment-card {
+    background: var(--panel);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.assignment-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.card-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0;
+    line-height: 1.4;
+    flex: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.card-info {
+    flex: 1;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* border-bottom: 1px solid var(--line); */
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.info-row:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.info-label {
+    color: var(--muted);
+}
+
+.info-value {
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.type-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: #f1f5f9;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.overdue-badge {
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    background: #fee2e2;
+    color: var(--color-rework);
+}
+
+.due-soon-badge {
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.card-action {
+    margin-top: auto;
+    padding-top: 16px;
+}
+
+/* ============================================
+   E. 課題一覧テーブル
+   ============================================ */
+.filter-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.filter-tab {
+    padding: 10px 16px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--panel);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.filter-tab:hover {
+    border-color: var(--color-submitted);
+    color: var(--color-submitted);
+}
+
+.filter-tab.active {
+    background: var(--color-submitted);
+    border-color: var(--color-submitted);
+    color: #fff;
+}
+
+.filter-tab .count {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+.filter-tab.active .count {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.table-wrapper {
+    background: var(--panel);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.assignment-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.assignment-table th,
+.assignment-table td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+}
+
+.assignment-table th {
+    background: #f8fafc;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.assignment-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.assignment-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* 未解禁の行のグレーアウト */
+.assignment-table tbody tr[data-status="locked"] {
+    background: #e5e5e5;
+    opacity: 0.6;
+}
+
+.assignment-table tbody tr[data-status="locked"]:hover {
+    background: #e5e5e5;
+}
+
+.assignment-table tbody tr[data-status="locked"] .assignment-name {
+    color: var(--muted);
+}
+
+.assignment-table tbody tr[data-status="locked"] .chapter-name {
+    color: #adb5bd;
+}
+
+.assignment-table tbody tr[data-status="locked"] .col-no {
+    color: var(--muted);
+}
+
+.col-no { width: 60px; text-align: center; }
+.col-title { min-width: 200px; }
+.col-status { width: 120px; }
+.col-deadline { width: 150px; }
+.col-submitted { width: 120px; }
+.col-action { width: 140px; text-align: center; }
+
+.title-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.assignment-name {
+    font-weight: 500;
+    color: var(--text);
+}
+
+.chapter-name {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.deadline-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.deadline-date {
+    font-size: 14px;
+}
+
+.deadline-alert {
+    font-size: 11px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.deadline-alert.overdue {
+    color: var(--color-rework);
+}
+
+.deadline-alert.soon {
+    color: #d97706;
+}
+
+.no-deadline {
+    color: var(--muted);
+}
+
+/* ============================================
+   ステータスバッジ
+   ============================================ */
+.status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-passed {
+    background: #d4edda;
+    color: var(--color-passed);
+}
+
+.status-submitted,
+.status-reviewing {
+    background: #d1ecf1;
+    color: var(--color-submitted);
+}
+
+.status-rework {
+    background: #f8d7da;
+    color: var(--color-rework);
+}
+
+.status-not-submitted {
+    background: #e9ecef;
+    color: var(--color-not-submitted);
+}
+
+.status-locked {
+    background: #1b1b1b;
+    color: #ffffff;
+}
+
+.status-draft {
+    background: #e9ecef;
+    color: var(--muted);
+}
+
+.status-rejected {
+    background: #343a40;
+    color: #fff;
+}
+
+/* ============================================
+   ボタン
+   ============================================ */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 20px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+}
+
+.btn-primary {
+    background: #d97707;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: #be6806;
+}
+
+.btn-rework {
+    background: var(--color-rework);
+    color: #fff;
+}
+
+.btn-rework:hover {
+    background: #c82333;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--text);
+}
+
+.btn-outline:hover {
+    border-color: var(--color-submitted);
+    color: var(--color-submitted);
+}
+
+.btn-small {
+    padding: 6px 12px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.btn-locked {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #ffffff;
+    border: none;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+    transition: all 0.3s ease;
+}
+
+.btn-locked:hover {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    color: #ffffff;
+}
+
+/* ============================================
+   空状態
+   ============================================ */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--muted);
+}
+
+.empty-state i {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+.empty-state p {
+    font-size: 16px;
+    margin: 0;
+}
+
+.empty-table {
+    text-align: center;
+    padding: 40px;
+    color: var(--muted);
+    background: var(--panel);
+    border-radius: var(--radius);
+}
+
+/* ============================================
+   非表示（フィルター用）
+   ============================================ */
+.assignment-row.hidden {
+    display: none;
+}
+
+/* ============================================
+   レスポンシブ
+   ============================================ */
+@media (max-width: 1024px) {
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .assignment-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .top-container {
+        padding: 16px;
+        padding-left: 16px;
+    }
+
+    .page-title {
+        font-size: 24px;
+    }
+
+    .alert-card {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+    }
+
+    .alert-meta {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .stats-display {
+        flex-direction: column;
+    }
+
+    .assignment-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-tabs {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 8px;
+    }
+
+    .filter-tab {
+        flex-shrink: 0;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+    }
+
+    .assignment-table {
+        min-width: 700px;
+    }
+}
